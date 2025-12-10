@@ -1,0 +1,143 @@
+{
+  "metadata_id": "metadata-20251209103828988459",
+  "generated_at": "2025-12-09T10:38:28.988459Z",
+  "prompt": "cafe website",
+  "analysis": "",
+  "website_info": {
+    "business_type": "",
+    "style": "",
+    "color_preference": "#1B4F72, #2874A6, #7FB3D5, #F5CBA7",
+    "tone": "",
+    "pages_required": [
+      "Home",
+      "About Us",
+      "Services",
+      "Pricing",
+      "Privacy Policy",
+      "Terms & Condition"
+    ],
+    "features_required": [
+      "Home",
+      "About Us",
+      "Services",
+      "Pricing",
+      "Privacy Policy",
+      "Terms & Condition"
+    ],
+    "questions_answers": {
+      "q1": {
+        "question": "What is the name of your cafe?",
+        "answer": "hk cafe",
+        "type": "text",
+        "options": null
+      },
+      "q2": {
+        "question": "Do you need an online menu?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q3": {
+        "question": "Will you accept online orders or reservations?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q4": {
+        "question": "Which color scheme do you prefer?",
+        "answer": "Warm earth tones",
+        "type": "select",
+        "options": [
+          "Warm earth tones",
+          "Modern monochrome",
+          "Bright colorful"
+        ]
+      },
+      "q5": {
+        "question": "Do you have a logo ready?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q6": {
+        "question": "Which social media platforms would you like to link?",
+        "answer": "Facebook",
+        "type": "select",
+        "options": [
+          "Facebook",
+          "Instagram",
+          "Twitter",
+          "None"
+        ]
+      },
+      "q7": {
+        "question": "Do you need a blog or news section?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      }
+    }
+  },
+  "theme": {
+    "colors": [
+      "#1B4F72",
+      "#2874A6",
+      "#7FB3D5",
+      "#F5CBA7"
+    ]
+  },
+  "features": [
+    {
+      "key": "home",
+      "label": "Home",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "about-us",
+      "label": "About Us",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "services",
+      "label": "Services",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "pricing",
+      "label": "Pricing",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "privacy-policy",
+      "label": "Privacy Policy",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "terms-condition",
+      "label": "Terms & Condition",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    }
+  ],
+  "user_inputs": {
+    "1": "hk cafe",
+    "2": "Yes",
+    "3": "Yes",
+    "4": "Warm earth tones",
+    "5": "Yes",
+    "6": "Facebook",
+    "7": "Yes"
+  },
+  "interactions": []
+}

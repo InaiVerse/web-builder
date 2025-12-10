@@ -1,0 +1,2 @@
+/* Shared custom CSS */
+.nav-link{color:#1A87FF;transition:color .3s}.nav-link.active{color:#4DD2FF;font-weight:bold}.section-animate{opacity:0;transform:translateY(20px);transition:opacity .6s ease-out,transform .6s ease-out}.section-animate.visible{opacity:1;transform:none}

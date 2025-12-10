@@ -1,0 +1,174 @@
+{
+  "metadata_id": "metadata-20251209085730641480",
+  "generated_at": "2025-12-09T08:57:30.643076Z",
+  "prompt": "cafe website",
+  "analysis": "",
+  "website_info": {
+    "business_type": "",
+    "style": "",
+    "color_preference": "#FFE3A3, #FFC078, #FFA94D, #FF922B",
+    "tone": "",
+    "pages_required": [
+      "Home",
+      "About Us",
+      "Services",
+      "Pricing",
+      "Privacy Policy",
+      "Terms & Condition",
+      "Portfolio",
+      "Testimonials"
+    ],
+    "features_required": [
+      "Home",
+      "About Us",
+      "Services",
+      "Pricing",
+      "Privacy Policy",
+      "Terms & Condition",
+      "Portfolio",
+      "Testimonials"
+    ],
+    "questions_answers": {
+      "q1": {
+        "question": "What is the name of your cafe and any tagline you want to display?",
+        "answer": "hk cafe",
+        "type": "text",
+        "options": null
+      },
+      "q2": {
+        "question": "Do you already have a domain name registered?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q3": {
+        "question": "Do you have a logo and brand colors ready?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q4": {
+        "question": "Which sections do you want on the website?",
+        "answer": "Menu",
+        "type": "select",
+        "options": [
+          "Home",
+          "Menu",
+          "About Us",
+          "Contact",
+          "Online Ordering",
+          "Events",
+          "Gallery"
+        ]
+      },
+      "q5": {
+        "question": "Will you need an online ordering system integrated?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q6": {
+        "question": "Do you want to display your full menu with prices and photos?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q7": {
+        "question": "Which social media platforms should be linked on the site?",
+        "answer": "Facebook",
+        "type": "select",
+        "options": [
+          "Facebook",
+          "Instagram",
+          "Twitter",
+          "TikTok",
+          "LinkedIn",
+          "None"
+        ]
+      },
+      "q8": {
+        "question": "Do you need a contact form or reservation system?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      }
+    }
+  },
+  "theme": {
+    "colors": [
+      "#FFE3A3",
+      "#FFC078",
+      "#FFA94D",
+      "#FF922B"
+    ]
+  },
+  "features": [
+    {
+      "key": "home",
+      "label": "Home",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "about-us",
+      "label": "About Us",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "services",
+      "label": "Services",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "pricing",
+      "label": "Pricing",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "privacy-policy",
+      "label": "Privacy Policy",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "terms-condition",
+      "label": "Terms & Condition",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "portfolio",
+      "label": "Portfolio",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "testimonials",
+      "label": "Testimonials",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    }
+  ],
+  "user_inputs": {
+    "1": "hk cafe",
+    "2": "Yes",
+    "3": "Yes",
+    "4": "Menu",
+    "5": "Yes",
+    "6": "Yes",
+    "7": "Facebook",
+    "8": "Yes"
+  },
+  "interactions": []
+}

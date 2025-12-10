@@ -1,0 +1,1 @@
+# Testing Instructions\n\n## Unit Testing\n\n* Run unit tests for frontend and backend components\n* Use Jest or Pytest for testing framework\n\n## Integration Testing\n\n* Run integration tests for API endpoints\n* Use Postman or cURL for testing API requests

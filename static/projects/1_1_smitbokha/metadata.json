@@ -1,0 +1,50 @@
+{
+  "project_id": "1",
+  "project_name": "1_1_smitbokha",
+  "project_path": "static/projects\\1_1_smitbokha",
+  "created_at": "2025-12-09T16:08:43.441346",
+  "original_prompt": "Generate a complete multi-page website project using the following metadata. Preserve structure and cover all requested pages and features.\n{\n  \"metadata_id\": \"metadata-1765276711507\",\n  \"generated_at\": \"2025-12-09T10:38:29.937Z\",\n  \"prompt\": \"cafe website\",\n  \"analysis\": \"\",\n  \"website_info\": {\n    \"business_type\": \"\",\n    \"style\": \"\",\n    \"color_preference\": \"#1B4F72, #2874A6, #7FB3D5, #F5CBA7\",\n    \"tone\": \"\",\n    \"pages_required\": [\n      \"Home\",\n      \"About Us\",\n      \"Services\",\n      \"Pricing\",\n      \"Privacy Policy\",\n      \"Terms & Condition\"\n    ],\n    \"features_required\": [\n      \"Home\",\n      \"About Us\",\n      \"Services\",\n      \"Pricing\",\n      \"Privacy Policy\",\n      \"Terms & Condition\"\n    ],\n    \"questions_answers\": {\n      \"q1\": {\n        \"question\": \"What is the name of your cafe?\",\n        \"answer\": \"hk cafe\",\n        \"type\": \"text\",\n        \"options\": null\n      },\n      \"q2\": {\n        \"question\": \"Do you need an online menu?\",\n        \"answer\": \"Yes\",\n        \"type\": \"yes_no\",\n        \"options\": null\n      },\n      \"q3\": {\n        \"question\": \"Will you accept online orders or reservations?\",\n        \"answer\": \"Yes\",\n        \"type\": \"yes_no\",\n        \"options\": null\n      },\n      \"q4\": {\n        \"question\": \"Which color scheme do you prefer?\",\n        \"answer\": \"Warm earth tones\",\n        \"type\": \"select\",\n        \"options\": [\n          \"Warm earth tones\",\n          \"Modern monochrome\",\n          \"Bright colorful\"\n        ]\n      },\n      \"q5\": {\n        \"question\": \"Do you have a logo ready?\",\n        \"answer\": \"Yes\",\n        \"type\": \"yes_no\",\n        \"options\": null\n      },\n      \"q6\": {\n        \"question\": \"Which social media platforms would you like to link?\",\n        \"answer\": \"Facebook\",\n        \"type\": \"select\",\n        \"options\": [\n          \"Facebook\",\n          \"Instagram\",\n          \"Twitter\",\n          \"None\"\n        ]\n      },\n      \"q7\": {\n        \"question\": \"Do you need a blog or news section?\",\n        \"answer\": \"Yes\",\n        \"type\": \"yes_no\",\n        \"options\": null\n      }\n    }\n  },\n  \"theme\": {\n    \"colors\": [\n      \"#1B4F72\",\n      \"#2874A6\",\n      \"#7FB3D5\",\n      \"#F5CBA7\"\n    ]\n  },\n  \"features\": [\n    {\n      \"key\": 1,\n      \"label\": \"Home\",\n      \"description\": \"Egestas tellus nunc proin amet.\",\n      \"selected\": true,\n      \"category\": \"Core Pages\"\n    },\n    {\n      \"key\": 2,\n      \"label\": \"About Us\",\n      \"description\": \"Egestas tellus nunc proin amet.\",\n      \"selected\": true,\n      \"category\": \"Core Pages\"\n    },\n    {\n      \"key\": 3,\n      \"label\": \"Services\",\n      \"description\": \"Egestas tellus nunc proin amet.\",\n      \"selected\": true,\n      \"category\": \"Core Pages\"\n    },\n    {\n      \"key\": 4,\n      \"label\": \"Pricing\",\n      \"description\": \"Egestas tellus nunc proin amet.\",\n      \"selected\": true,\n      \"category\": \"Core Pages\"\n    },\n    {\n      \"key\": 5,\n      \"label\": \"Privacy Policy\",\n      \"description\": \"Egestas tellus nunc proin amet.\",\n      \"selected\": true,\n      \"category\": \"Core Pages\"\n    },\n    {\n      \"key\": 6,\n      \"label\": \"Terms & Condition\",\n      \"description\": \"Egestas tellus nunc proin amet.\",\n      \"selected\": true,\n      \"category\": \"Core Pages\"\n    }\n  ],\n  \"user_inputs\": {\n    \"1\": \"hk cafe\",\n    \"2\": \"Yes\",\n    \"3\": \"Yes\",\n    \"4\": \"Warm earth tones\",\n    \"5\": \"Yes\",\n    \"6\": \"Facebook\",\n    \"7\": \"Yes\"\n  },\n  \"interactions\": []\n}",
+  "files": [
+    {
+      "name": "index.html",
+      "type": "html",
+      "size": 2745
+    },
+    {
+      "name": "about.html",
+      "type": "html",
+      "size": 2763
+    },
+    {
+      "name": "services.html",
+      "type": "html",
+      "size": 2655
+    },
+    {
+      "name": "blog.html",
+      "type": "html",
+      "size": 2110
+    },
+    {
+      "name": "pricing.html",
+      "type": "html",
+      "size": 2659
+    },
+    {
+      "name": "menu.html",
+      "type": "html",
+      "size": 2171
+    },
+    {
+      "name": "styles.css",
+      "type": "css",
+      "size": 380
+    },
+    {
+      "name": "script.js",
+      "type": "javascript",
+      "size": 723
+    }
+  ],
+  "change_history": []
+}

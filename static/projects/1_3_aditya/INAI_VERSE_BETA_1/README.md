@@ -1,0 +1,1 @@
+# INAI VERSE Beta 1 Update\n\nThis project is a comprehensive platform for realistic character integration, marketing advertisement services, corporate use of INAI, AIRA, and VINAI, and education management system.\n\n## Core Features\n\n* Realistic character integration\n* Marketing advertisement services\n* Corporate use of INAI, AIRA, and VINAI\n* Education management system

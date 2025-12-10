@@ -1,0 +1,136 @@
+{
+  "metadata_id": "metadata-20251209090441620821",
+  "generated_at": "2025-12-09T09:04:41.621865Z",
+  "prompt": "cafe website",
+  "analysis": "",
+  "website_info": {
+    "business_type": "",
+    "style": "",
+    "color_preference": "#EAB38D, #B77AB0, #7D8EDA, #62BDD7",
+    "tone": "",
+    "pages_required": [
+      "Home",
+      "About Us",
+      "Services",
+      "Pricing",
+      "Testimonials"
+    ],
+    "features_required": [
+      "Home",
+      "About Us",
+      "Services",
+      "Pricing",
+      "Testimonials"
+    ],
+    "questions_answers": {
+      "q1": {
+        "question": "What is the name of your café and any tagline you want to display?",
+        "answer": "hk cafe",
+        "type": "text",
+        "options": null
+      },
+      "q2": {
+        "question": "What primary goal do you want the website to achieve?",
+        "answer": "Show menu",
+        "type": "select",
+        "options": [
+          "Show menu",
+          "Online ordering",
+          "Take reservations",
+          "Promote events",
+          "All of the above"
+        ]
+      },
+      "q3": {
+        "question": "Do you need a digital menu integrated on the site?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q4": {
+        "question": "Will you offer online ordering or delivery through the website?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q5": {
+        "question": "Do you want a reservation system for tables?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q6": {
+        "question": "What visual style do you prefer for the website?",
+        "answer": "Modern and minimal",
+        "type": "select",
+        "options": [
+          "Modern and minimal",
+          "Rustic and cozy",
+          "Bright and colorful",
+          "Classic and elegant"
+        ]
+      },
+      "q7": {
+        "question": "Please list any social media profiles or third‑party services (e.g., Instagram, Google Maps) you want linked or embedded.",
+        "answer": "stagram, Google Maps) you want linked or embedded.",
+        "type": "text",
+        "options": null
+      }
+    }
+  },
+  "theme": {
+    "colors": [
+      "#EAB38D",
+      "#B77AB0",
+      "#7D8EDA",
+      "#62BDD7"
+    ]
+  },
+  "features": [
+    {
+      "key": "home",
+      "label": "Home",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "about-us",
+      "label": "About Us",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "services",
+      "label": "Services",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "pricing",
+      "label": "Pricing",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "testimonials",
+      "label": "Testimonials",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    }
+  ],
+  "user_inputs": {
+    "1": "hk cafe",
+    "2": "Show menu",
+    "3": "Yes",
+    "4": "Yes",
+    "5": "Yes",
+    "6": "Modern and minimal",
+    "7": "stagram, Google Maps) you want linked or embedded."
+  },
+  "interactions": []
+}

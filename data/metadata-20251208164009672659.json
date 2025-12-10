@@ -1,0 +1,80 @@
+{
+  "metadata_id": "metadata-20251208164009672659",
+  "generated_at": "2025-12-08T16:40:09.672659Z",
+  "prompt": "Restaurant website",
+  "analysis": null,
+  "website_info": {
+    "business_type": "restaurant",
+    "style": "modern",
+    "color_preference": "warm and inviting",
+    "tone": "professional yet friendly",
+    "pages_required": [
+      "home",
+      "menu",
+      "reservations",
+      "contact"
+    ],
+    "features_required": [
+      "online_menu",
+      "reservation_system"
+    ],
+    "questions_answers": {}
+  },
+  "theme": {},
+  "features": [
+    {
+      "key": "online-menu",
+      "label": "online_menu",
+      "description": "Digital menu with categories and prices",
+      "selected": true,
+      "category": "functionality"
+    },
+    {
+      "key": "reservation-system",
+      "label": "reservation_system",
+      "description": "Online booking system for tables",
+      "selected": true,
+      "category": "functionality"
+    },
+    {
+      "key": "contact-form",
+      "label": "contact_form",
+      "description": "Contact us form with email integration",
+      "selected": true,
+      "category": "communication"
+    },
+    {
+      "key": "gallery",
+      "label": "gallery",
+      "description": "Photo gallery of restaurant and dishes",
+      "selected": true,
+      "category": "visual"
+    },
+    {
+      "key": "location-map",
+      "label": "location_map",
+      "description": "Interactive map showing restaurant location",
+      "selected": true,
+      "category": "location"
+    },
+    {
+      "key": "opening-hours",
+      "label": "opening_hours",
+      "description": "Business hours display",
+      "selected": true,
+      "category": "information"
+    }
+  ],
+  "user_inputs": {
+    "cuisine_type": "Italian",
+    "price_range": "moderate",
+    "target_audience": "families, couples",
+    "special_features": "outdoor seating, delivery",
+    "brand_colors": [
+      "#E53E3E",
+      "#2D3748",
+      "#F7FAFC"
+    ]
+  },
+  "interactions": []
+}

@@ -1,0 +1,1 @@
+{ \n  \"name\": \"inai-verse-backend\",\n  \"version\": \"1.0.0\",\n  \"dependencies\": {\n    \"express\": \"^4.17.1\",\n    \"mongodb\": \"^3.6.4\"\n  }\n}

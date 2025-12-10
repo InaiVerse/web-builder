@@ -1,0 +1,139 @@
+{
+  "metadata_id": "metadata-20251209103959857281",
+  "generated_at": "2025-12-09T10:39:59.857281Z",
+  "prompt": "gaming website",
+  "analysis": "",
+  "website_info": {
+    "business_type": "",
+    "style": "",
+    "color_preference": "#B6F7C1, #81EAD8, #4DD2FF, #1A87FF",
+    "tone": "",
+    "pages_required": [
+      "Home",
+      "About Us",
+      "Services",
+      "Pricing",
+      "Privacy Policy"
+    ],
+    "features_required": [
+      "Home",
+      "About Us",
+      "Services",
+      "Pricing",
+      "Privacy Policy"
+    ],
+    "questions_answers": {
+      "q1": {
+        "question": "What is the primary purpose of the gaming website (e.g., news, reviews, streaming, community)?",
+        "answer": "Streaming",
+        "type": "select",
+        "options": [
+          "News",
+          "Reviews",
+          "Streaming",
+          "Community",
+          "eCommerce",
+          "Other"
+        ]
+      },
+      "q2": {
+        "question": "Who is your target audience?",
+        "answer": "gamers",
+        "type": "text",
+        "options": null
+      },
+      "q3": {
+        "question": "Do you need user registration and profile management?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q4": {
+        "question": "Which core features do you want to include?",
+        "answer": "Live chat",
+        "type": "select",
+        "options": [
+          "Forums",
+          "Leaderboards",
+          "Live chat",
+          "User-generated content",
+          "Multiplayer matchmaking",
+          "In‑site purchases"
+        ]
+      },
+      "q5": {
+        "question": "What visual style or theme should the site follow?",
+        "answer": "blue",
+        "type": "text",
+        "options": null
+      },
+      "q6": {
+        "question": "Will you monetize the site (ads, subscriptions, affiliate links, etc.)?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q7": {
+        "question": "Do you have a preferred content management system or technology stack?",
+        "answer": "no",
+        "type": "text",
+        "options": null
+      }
+    }
+  },
+  "theme": {
+    "colors": [
+      "#B6F7C1",
+      "#81EAD8",
+      "#4DD2FF",
+      "#1A87FF"
+    ]
+  },
+  "features": [
+    {
+      "key": "home",
+      "label": "Home",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "about-us",
+      "label": "About Us",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "services",
+      "label": "Services",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "pricing",
+      "label": "Pricing",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "privacy-policy",
+      "label": "Privacy Policy",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    }
+  ],
+  "user_inputs": {
+    "1": "Streaming",
+    "2": "gamers",
+    "3": "Yes",
+    "4": "Live chat",
+    "5": "blue",
+    "6": "Yes",
+    "7": "no"
+  },
+  "interactions": []
+}

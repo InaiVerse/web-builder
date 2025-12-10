@@ -1,0 +1,125 @@
+{
+  "metadata_id": "metadata-20251209091344688608",
+  "generated_at": "2025-12-09T09:13:44.688608Z",
+  "prompt": "kon banega karod pati",
+  "analysis": "",
+  "website_info": {
+    "business_type": "",
+    "style": "",
+    "color_preference": "#B6F7C1, #81EAD8, #4DD2FF, #1A87FF",
+    "tone": "",
+    "pages_required": [
+      "Home",
+      "About Us",
+      "Services",
+      "Pricing"
+    ],
+    "features_required": [
+      "Home",
+      "About Us",
+      "Services",
+      "Pricing"
+    ],
+    "questions_answers": {
+      "q1": {
+        "question": "वेबसाइट का मुख्य उद्देश्य क्या है? (उदा. जानकारी प्रदान करना, उपयोगकर्ता सहभागिता, आदि)",
+        "answer": "जानकारी प्रदान करना",
+        "type": "text",
+        "options": null
+      },
+      "q2": {
+        "question": "लक्षित दर्शक कौन हैं? (उदा. सामान्य जनता, प्रतियोगी, प्रशंसक)",
+        "answer": "सामान्य जनता",
+        "type": "text",
+        "options": null
+      },
+      "q3": {
+        "question": "क्या आप वेबसाइट में क्विज़/ट्रिविया फ़ीचर चाहते हैं?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q4": {
+        "question": "आपको कौन सा डिज़ाइन स्टाइल पसंद है?",
+        "answer": "आधुनिक",
+        "type": "select",
+        "options": [
+          "आधुनिक",
+          "परम्परागत",
+          "मिनिमलिस्ट",
+          "रंगीन"
+        ]
+      },
+      "q5": {
+        "question": "क्या आप वेबसाइट पर वीडियो या लाइव स्ट्रीमिंग शामिल करना चाहते हैं?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q6": {
+        "question": "सामग्री (टेक्स्ट, इमेज, वीडियो) आप स्वयं प्रदान करेंगे या हमें बनाना पड़ेगा?",
+        "answer": "मैं प्रदान करूँगा",
+        "type": "select",
+        "options": [
+          "मैं प्रदान करूँगा",
+          "आप बनायेंगे",
+          "दोनों"
+        ]
+      },
+      "q7": {
+        "question": "परियोजना की अनुमानित समयसीमा क्या है?",
+        "answer": "5",
+        "type": "text",
+        "options": null
+      }
+    }
+  },
+  "theme": {
+    "colors": [
+      "#B6F7C1",
+      "#81EAD8",
+      "#4DD2FF",
+      "#1A87FF"
+    ]
+  },
+  "features": [
+    {
+      "key": "home",
+      "label": "Home",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "about-us",
+      "label": "About Us",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "services",
+      "label": "Services",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "pricing",
+      "label": "Pricing",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    }
+  ],
+  "user_inputs": {
+    "1": "जानकारी प्रदान करना",
+    "2": "सामान्य जनता",
+    "3": "Yes",
+    "4": "आधुनिक",
+    "5": "Yes",
+    "6": "मैं प्रदान करूँगा",
+    "7": "5"
+  },
+  "interactions": []
+}

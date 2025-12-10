@@ -1,0 +1,584 @@
+// Enhanced AI integration module with beautiful animations
+class AIManager {
+    constructor() {
+        this.uploadedFile = null;
+        this.extractedText = null;
+        this.currentTab = 'prompt';
+        this.progressInterval = null;
+        this.currentProgress = 0;
+        this.generatedContent = null;
+        this.originalContent = '';
+        this.init();
+    }
+
+    init() {
+        this.setupEventListeners();
+        this.setupWebSocket();
+        this.setupAnimations();
+        this.setupProgressTracking();
+    }
+
+    setupWebSocket() {
+        // Connect to Socket.IO
+        wsClient.connect();
+        
+        // Handle Socket.IO connection status
+        wsClient.onConnection((connected) => {
+            console.log('Socket.IO connection status:', connected);
+            if (connected) {
+                toastManager.success('🔗 Real-time updates enabled', { duration: 3000 });
+            } else {
+                toastManager.warning('⚠️ Real-time updates unavailable', { duration: 3000 });
+            }
+        });
+        
+        // Handle generation updates
+        wsClient.onMessage('generation_update', (data) => {
+            this.handleGenerationUpdate(data);
+        });
+        
+        // Handle ping/pong for connection health
+        wsClient.onMessage('pong', () => {
+            console.log('Socket.IO ping received');
+        });
+    }
+
+    setupAnimations() {
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add entrance animations to sections
+        this.observeSections();
+    }
+
+    observeSections() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.input-section, .loading-section, .editor-section, .success-section').forEach(section => {
+            observer.observe(section);
+        });
+    }
+
+    setupProgressTracking() {
+        this.progressInterval = null;
+        this.currentProgress = 0;
+    }
+
+    setupEventListeners() {
+        // Tab switching with animation
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', (e) => this.handleTabSwitch(e));
+        });
+
+        // File upload with drag and drop
+        this.setupFileUpload();
+
+        // Generate button
+        const generateBtn = document.getElementById('generateBtn');
+        if (generateBtn) {
+            generateBtn.addEventListener('click', () => this.handleGenerate());
+        }
+
+        // Editor buttons
+        const saveBtn = document.getElementById('saveBtn');
+        if (saveBtn) {
+            saveBtn.addEventListener('click', () => this.handleSave());
+        }
+
+        const backBtn = document.getElementById('backBtn');
+        if (backBtn) {
+            backBtn.addEventListener('click', () => this.handleBack());
+        }
+
+        // Success buttons
+        const editBtn = document.getElementById('editBtn');
+        if (editBtn) {
+            editBtn.addEventListener('click', () => this.handleEdit());
+        }
+
+        const newBlueprintBtn = document.getElementById('newBlueprintBtn');
+        if (newBlueprintBtn) {
+            newBlueprintBtn.addEventListener('click', () => this.handleNewBlueprint());
+        }
+
+        const downloadBtn = document.getElementById('downloadBtn');
+        if (downloadBtn) {
+            downloadBtn.addEventListener('click', () => this.handleDownload());
+        }
+
+        // Live preview
+        const contentInput = document.getElementById('contentInput');
+        if (contentInput) {
+            contentInput.addEventListener('input', utils.debounce(() => {
+                this.updatePreview();
+            }, 300));
+        }
+
+        // Title input
+        const titleInput = document.getElementById('titleInput');
+        if (titleInput) {
+            titleInput.addEventListener('input', utils.debounce(() => {
+                this.updatePreview();
+            }, 300));
+        }
+    }
+
+    setupFileUpload() {
+        const fileUpload = document.getElementById('fileUpload');
+        const fileInput = document.getElementById('fileInput');
+        const removeFileBtn = document.getElementById('removeFile');
+
+        if (fileUpload && fileInput) {
+            // Click to upload
+            fileUpload.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            // Drag and drop
+            fileUpload.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                fileUpload.classList.add('dragover');
+            });
+
+            fileUpload.addEventListener('dragleave', () => {
+                fileUpload.classList.remove('dragover');
+            });
+
+            fileUpload.addEventListener('drop', (e) => {
+                e.preventDefault();
+                fileUpload.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    this.handleFileSelect(files[0]);
+                }
+            });
+
+            // File input change
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    this.handleFileSelect(e.target.files[0]);
+                }
+            });
+        }
+
+        // Remove file button
+        if (removeFileBtn) {
+            removeFileBtn.addEventListener('click', () => {
+                this.handleRemoveFile();
+            });
+        }
+    }
+
+    handleTabSwitch(e) {
+        const tab = e.currentTarget;
+        const tabName = tab.dataset.tab;
+        
+        // Update tab buttons
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        
+        // Update tab content with animation
+        document.querySelectorAll('.tab-content').forEach(content => {
+            content.classList.remove('active');
+        });
+        
+        const targetTab = document.getElementById(`${tabName}Tab`);
+        if (targetTab) {
+            targetTab.classList.add('active');
+            targetTab.style.animation = 'fadeIn 0.5s ease-out';
+        }
+        
+        this.currentTab = tabName;
+    }
+
+    async handleFileSelect(file) {
+        try {
+            // Validate file
+            const validation = this.validateFile(file);
+            if (!validation.valid) {
+                toastManager.error(validation.error, { title: '⚠️ File Error' });
+                return;
+            }
+
+            // Show loading state
+            setLoading(true, '📁 Processing file...');
+            
+            // Upload file
+            const result = await api.uploadDocument(file);
+            
+            if (result.success) {
+                this.uploadedFile = file;
+                this.extractedText = result.extracted_text;
+                this.showUploadPreview(file, result);
+                toastManager.success('📄 File uploaded successfully!', { duration: 3000 });
+            } else {
+                throw new Error(result.error || 'File upload failed');
+            }
+        } catch (error) {
+            utils.handleError(error, 'File upload');
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    validateFile(file) {
+        const allowedTypes = ['text/plain', 'text/markdown', 'application/pdf', 
+                             'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+        const maxSize = 10 * 1024 * 1024; // 10MB
+
+        if (!allowedTypes.includes(file.type)) {
+            return {
+                valid: false,
+                error: 'Unsupported file type. Please upload text, markdown, PDF, or Word documents.'
+            };
+        }
+
+        if (file.size > maxSize) {
+            return {
+                valid: false,
+                error: 'File size exceeds 10MB limit.'
+            };
+        }
+
+        return { valid: true };
+    }
+
+    showUploadPreview(file, result) {
+        const preview = document.getElementById('uploadPreview');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        const extractedText = document.getElementById('extractedText');
+
+        if (preview && fileName && fileSize && extractedText) {
+            fileName.textContent = file.name;
+            fileSize.textContent = this.formatFileSize(file.size);
+            extractedText.innerHTML = `
+                <h4>📝 Extracted Text Preview:</h4>
+                <div style="background: #f8f9ff; padding: 1rem; border-radius: 8px; margin-top: 1rem; max-height: 200px; overflow-y: auto;">
+                    <p style="color: #4a5568; line-height: 1.6;">${result.extracted_text.substring(0, 500)}${result.extracted_text.length > 500 ? '...' : ''}</p>
+                </div>
+            `;
+            
+            preview.style.display = 'block';
+            preview.style.animation = 'slideInUp 0.5s ease-out';
+        }
+    }
+
+    handleRemoveFile() {
+        this.uploadedFile = null;
+        this.extractedText = null;
+        
+        const preview = document.getElementById('uploadPreview');
+        const fileInput = document.getElementById('fileInput');
+        
+        if (preview) {
+            preview.style.display = 'none';
+        }
+        
+        if (fileInput) {
+            fileInput.value = '';
+        }
+        
+        toastManager.info('📁 File removed', { duration: 2000 });
+    }
+
+    async handleGenerate() {
+        try {
+            const prompt = document.getElementById('promptInput').value.trim();
+            const tone = document.getElementById('toneSelect').value;
+            const detailLevel = document.getElementById('detailLevelSelect').value;
+
+            if (!prompt) {
+                toastManager.error('Please enter a prompt');
+                return;
+            }
+
+            // Show loading
+            this.showLoading();
+            this.startProgressTracking();
+
+            // Call API
+            const response = await api.post('/api/ai/generate', {
+                prompt,
+                tone,
+                detail_level: detailLevel
+            });
+
+            if (response.success) {
+                this.currentBlueprint = response.content;
+                this.currentMetadata = response.metadata;
+                
+                // Show success with preview
+                this.showSuccess(response.content, response.metadata);
+                toastManager.success('🎉 Blueprint generated successfully!');
+            } else {
+                throw new Error(response.error || 'Generation failed');
+            }
+
+        } catch (error) {
+            console.error('Generation failed:', error);
+            toastManager.error(error.message || 'Failed to generate blueprint');
+            this.hideLoading();
+        }
+    }
+
+        showSuccess(content, metadata) {
+        this.hideLoading();
+        this.showSection('successSection');
+        
+        // Update preview with generated content
+        const previewElement = document.getElementById('blueprintPreview');
+        if (previewElement) {
+            // Convert markdown to HTML for preview
+            const htmlContent = this.markdownToHtml(content);
+            previewElement.innerHTML = htmlContent;
+        }
+        
+        // Store for editing
+        this.currentBlueprint = content;
+        this.currentMetadata = metadata;
+    }
+
+        markdownToHtml(markdown) {
+        // Simple markdown to HTML conversion
+        return markdown
+            .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+            .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+            .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+            .replace(/\*\*(.*)\*\*/gim, '<strong>$1</strong>')
+            .replace(/\*(.*)\*/gim, '<em>$1</em>')
+            .replace(/```([^`]+)```/gim, '<pre><code>$1</code></pre>')
+            .replace(/`([^`]+)`/gim, '<code>$1</code>')
+            .replace(/\n\n/gim, '</p><p>')
+            .replace(/^\n/gim, '<p>')
+            .replace(/\n$/gim, '</p>')
+            .replace(/^- (.*$)/gim, '<li>$1</li>')
+            .replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>');
+    }
+
+        showLoadingSection() {
+            this.hideAllSections();
+            const loadingSection = document.getElementById('loadingSection');
+            if (loadingSection) {
+                loadingSection.style.display = 'block';
+                loadingSection.style.animation = 'fadeInUp 0.8s ease-out';
+            }
+        }
+
+        startProgressTracking() {
+            this.currentProgress = 0;
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            if (progressBar && progressText) {
+                progressBar.style.width = '0%';
+                progressText.textContent = 'Initializing...';
+            }
+
+            // Simulate progress
+            this.progressInterval = setInterval(() => {
+                this.currentProgress = Math.min(this.currentProgress + Math.random() * 10, 90);
+                this.updateProgress(this.currentProgress, 'Processing...');
+            }, 1000);
+        }
+
+        stopProgressTracking() {
+            if (this.progressInterval) {
+                clearInterval(this.progressInterval);
+                this.progressInterval = null;
+            }
+            
+            // Complete progress
+            this.updateProgress(100, 'Complete!');
+        }
+
+        updateProgress(progress, text) {
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            if (progressBar && progressText) {
+                progressBar.style.width = `${progress}%`;
+                progressText.textContent = text || `Processing... ${Math.round(progress)}%`;
+            }
+        }
+
+        showSuccessSection(content) {
+            this.hideAllSections();
+            const successSection = document.getElementById('successSection');
+            if (successSection) {
+                successSection.style.display = 'block';
+                successSection.style.animation = 'fadeInUp 0.8s ease-out';
+                
+                // Store content for editing
+                this.generatedContent = content;
+            }
+        }
+
+        handleEdit() {
+            if (!this.generatedContent) return;
+            
+            this.showEditorSection(this.generatedContent);
+        }
+
+        showEditorSection(content) {
+            this.hideAllSections();
+            const editorSection = document.getElementById('editorSection');
+            const contentInput = document.getElementById('contentInput');
+            const titleInput = document.getElementById('titleInput');
+            
+            if (editorSection && contentInput && titleInput) {
+                editorSection.style.display = 'block';
+                editorSection.style.animation = 'fadeInUp 0.8s ease-out';
+                
+                // Set content
+                contentInput.value = content;
+                this.originalContent = content;
+                
+                // Extract title from content
+                const title = this.extractTitle(content);
+                titleInput.value = title;
+                
+                // Update preview
+                this.updatePreview();
+                
+                // Focus on title input
+                titleInput.focus();
+            }
+        }
+
+        extractTitle(content) {
+            const lines = content.split('\n');
+            for (const line of lines) {
+                const trimmed = line.trim();
+                if (trimmed.startsWith('# ')) {
+                    return trimmed.substring(2).trim();
+                }
+            }
+            return 'Untitled Blueprint';
+        }
+
+        updatePreview() {
+            const titleInput = document.getElementById('titleInput');
+            const contentInput = document.getElementById('contentInput');
+            const previewContent = document.getElementById('previewContent');
+            
+            if (titleInput && contentInput && previewContent) {
+                const title = titleInput.value || 'Untitled Blueprint';
+                const content = contentInput.value || '';
+                
+                let html = `<h1>${utils.escapeHtml(title)}</h1>`;
+                html += utils.parseMarkdown(content);
+                
+                previewContent.innerHTML = html;
+            }
+        }
+
+        handleBack() {
+            this.showSuccessSection(this.generatedContent);
+        }
+
+        handleSave() {
+            const titleInput = document.getElementById('titleInput');
+            const contentInput = document.getElementById('contentInput');
+            
+            if (titleInput && contentInput) {
+                const title = titleInput.value || 'Untitled Blueprint';
+                const content = contentInput.value;
+                
+                this.downloadBlueprint(title, content);
+            }
+        }
+
+        downloadBlueprint(title, content) {
+            const filename = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.md`;
+            const blob = new Blob([content], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            toastManager.success('💾 Blueprint saved successfully!', { duration: 3000 });
+        }
+
+        handleNewBlueprint() {
+            this.resetForm();
+            this.showInputSection();
+        }
+
+        resetForm() {
+            // Reset prompt
+            const promptInput = document.getElementById('promptInput');
+            if (promptInput) {
+                promptInput.value = '';
+            }
+        
+            // Reset file upload
+            this.handleRemoveFile();
+        
+            // Reset options
+            const toneSelect = document.getElementById('toneSelect');
+            const detailSelect = document.getElementById('detailSelect');
+            if (toneSelect) toneSelect.value = 'professional';
+            if (detailSelect) detailSelect.value = 'comprehensive';
+        
+            // Reset stored data
+            this.generatedContent = null;
+            this.uploadedFile = null;
+            this.extractedText = null;
+            this.originalContent = '';
+        }
+
+        showLoading() {
+        this.hideAllSections();
+        const loadingSection = document.getElementById('loadingSection');
+        if (loadingSection) {
+            loadingSection.style.display = 'block';
+            loadingSection.style.animation = 'fadeInUp 0.8s ease-out';
+        }
+    }
+
+    hideLoading() {
+        this.stopProgressTracking();
+        const loadingSection = document.getElementById('loadingSection');
+        if (loadingSection) {
+            loadingSection.style.display = 'none';
+        }
+    }
+
+    showSection(sectionId) {
+        this.hideAllSections();
+        const section = document.getElementById(sectionId);
+        if (section) {
+            section.style.display = 'block';
+            section.style.animation = 'fadeInUp 0.8s ease-out';
+        }
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+}
+
+// Initialize AI Manager when DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+    window.aiManager = new AIManager();
+});

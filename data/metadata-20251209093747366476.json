@@ -1,0 +1,140 @@
+{
+  "metadata_id": "metadata-20251209093747366476",
+  "generated_at": "2025-12-09T09:37:47.366476Z",
+  "prompt": "i want to create a cloth store website",
+  "analysis": "",
+  "website_info": {
+    "business_type": "",
+    "style": "",
+    "color_preference": "#5AD1A1, #C7F464, #F2E394, #F1BF6B",
+    "tone": "",
+    "pages_required": [
+      "Home",
+      "About Us",
+      "Services",
+      "Pricing",
+      "Terms & Condition"
+    ],
+    "features_required": [
+      "Home",
+      "About Us",
+      "Services",
+      "Pricing",
+      "Terms & Condition"
+    ],
+    "questions_answers": {
+      "q1": {
+        "question": "What is the name of your clothing store?",
+        "answer": "inai",
+        "type": "text",
+        "options": null
+      },
+      "q2": {
+        "question": "Do you already have a domain name registered?",
+        "answer": "No",
+        "type": "yes_no",
+        "options": null
+      },
+      "q3": {
+        "question": "Which product categories will you sell? (e.g., men, women, accessories)",
+        "answer": "women",
+        "type": "text",
+        "options": null
+      },
+      "q4": {
+        "question": "What style or theme do you prefer for the website design?",
+        "answer": "Modern",
+        "type": "select",
+        "options": [
+          "Minimalist",
+          "Modern",
+          "Classic",
+          "Bold"
+        ]
+      },
+      "q5": {
+        "question": "Which payment methods do you want to offer?",
+        "answer": "PayPal",
+        "type": "select",
+        "options": [
+          "Credit Card",
+          "PayPal",
+          "Stripe",
+          "Other"
+        ]
+      },
+      "q6": {
+        "question": "What shipping options will you provide?",
+        "answer": "Standard",
+        "type": "select",
+        "options": [
+          "Standard",
+          "Express",
+          "International",
+          "Pickup"
+        ]
+      },
+      "q7": {
+        "question": "Do you need a blog or news section on the site?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      }
+    }
+  },
+  "theme": {
+    "colors": [
+      "#5AD1A1",
+      "#C7F464",
+      "#F2E394",
+      "#F1BF6B"
+    ]
+  },
+  "features": [
+    {
+      "key": "home",
+      "label": "Home",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "about-us",
+      "label": "About Us",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "services",
+      "label": "Services",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "pricing",
+      "label": "Pricing",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "terms-condition",
+      "label": "Terms & Condition",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    }
+  ],
+  "user_inputs": {
+    "1": "inai",
+    "2": "No",
+    "3": "women",
+    "4": "Modern",
+    "5": "PayPal",
+    "6": "Standard",
+    "7": "Yes"
+  },
+  "interactions": []
+}

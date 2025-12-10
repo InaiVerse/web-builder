@@ -1,0 +1,129 @@
+{
+  "metadata_id": "metadata-20251209090239353140",
+  "generated_at": "2025-12-09T09:02:39.353140Z",
+  "prompt": "hospital website",
+  "analysis": "",
+  "website_info": {
+    "business_type": "",
+    "style": "",
+    "color_preference": "#1B4F72, #2874A6, #7FB3D5, #F5CBA7",
+    "tone": "",
+    "pages_required": [
+      "Home",
+      "About Us",
+      "Services",
+      "Pricing",
+      "Testimonials"
+    ],
+    "features_required": [
+      "Home",
+      "About Us",
+      "Services",
+      "Pricing",
+      "Testimonials"
+    ],
+    "questions_answers": {
+      "q1": {
+        "question": "What is the primary purpose of the hospital website (e.g., provide information, schedule appointments, patient portal)?",
+        "answer": "Information only",
+        "type": "select",
+        "options": [
+          "Information only",
+          "Appointment scheduling",
+          "Patient portal",
+          "All of the above"
+        ]
+      },
+      "q2": {
+        "question": "Which departments or services should have dedicated pages?",
+        "answer": "all",
+        "type": "text",
+        "options": null
+      },
+      "q3": {
+        "question": "Do you need multilingual support?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q4": {
+        "question": "What contact methods should be displayed prominently? (e.g., phone, email, live chat)",
+        "answer": "phone, email, live chat",
+        "type": "text",
+        "options": null
+      },
+      "q5": {
+        "question": "Do you require integration with an existing electronic health record (EHR) system?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q6": {
+        "question": "What branding elements (logo, colors, fonts) are already defined?",
+        "answer": "",
+        "type": "text",
+        "options": null
+      },
+      "q7": {
+        "question": "Do you need a blog or news section for health updates and announcements?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      }
+    }
+  },
+  "theme": {
+    "colors": [
+      "#1B4F72",
+      "#2874A6",
+      "#7FB3D5",
+      "#F5CBA7"
+    ]
+  },
+  "features": [
+    {
+      "key": "home",
+      "label": "Home",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "about-us",
+      "label": "About Us",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "services",
+      "label": "Services",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "pricing",
+      "label": "Pricing",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "testimonials",
+      "label": "Testimonials",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    }
+  ],
+  "user_inputs": {
+    "1": "Information only",
+    "2": "all",
+    "3": "Yes",
+    "4": "phone, email, live chat",
+    "5": "Yes",
+    "7": "Yes"
+  },
+  "interactions": []
+}

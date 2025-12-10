@@ -1,0 +1,53 @@
+{
+  "project_id": "2",
+  "project_name": "1_2_aditya",
+  "project_path": "static/projects\\1_2_aditya",
+  "created_at": "2025-12-09T16:10:13.642536",
+  "original_prompt": "Generate a complete multi-page website project using the following metadata. Preserve structure and cover all requested pages and features.\n{\n  \"metadata_id\": \"metadata-1765276802394\",\n  \"generated_at\": \"2025-12-09T10:40:01.070Z\",\n  \"prompt\": \"gaming website\",\n  \"analysis\": \"\",\n  \"website_info\": {\n    \"business_type\": \"\",\n    \"style\": \"\",\n    \"color_preference\": \"#B6F7C1, #81EAD8, #4DD2FF, #1A87FF\",\n    \"tone\": \"\",\n    \"pages_required\": [\n      \"Home\",\n      \"About Us\",\n      \"Services\",\n      \"Pricing\",\n      \"Privacy Policy\"\n    ],\n    \"features_required\": [\n      \"Home\",\n      \"About Us\",\n      \"Services\",\n      \"Pricing\",\n      \"Privacy Policy\"\n    ],\n    \"questions_answers\": {\n      \"q1\": {\n        \"question\": \"What is the primary purpose of the gaming website (e.g., news, reviews, streaming, community)?\",\n        \"answer\": \"Streaming\",\n        \"type\": \"select\",\n        \"options\": [\n          \"News\",\n          \"Reviews\",\n          \"Streaming\",\n          \"Community\",\n          \"eCommerce\",\n          \"Other\"\n        ]\n      },\n      \"q2\": {\n        \"question\": \"Who is your target audience?\",\n        \"answer\": \"gamers\",\n        \"type\": \"text\",\n        \"options\": null\n      },\n      \"q3\": {\n        \"question\": \"Do you need user registration and profile management?\",\n        \"answer\": \"Yes\",\n        \"type\": \"yes_no\",\n        \"options\": null\n      },\n      \"q4\": {\n        \"question\": \"Which core features do you want to include?\",\n        \"answer\": \"Live chat\",\n        \"type\": \"select\",\n        \"options\": [\n          \"Forums\",\n          \"Leaderboards\",\n          \"Live chat\",\n          \"User-generated content\",\n          \"Multiplayer matchmaking\",\n          \"In‑site purchases\"\n        ]\n      },\n      \"q5\": {\n        \"question\": \"What visual style or theme should the site follow?\",\n        \"answer\": \"blue\",\n        \"type\": \"text\",\n        \"options\": null\n      },\n      \"q6\": {\n        \"question\": \"Will you monetize the site (ads, subscriptions, affiliate links, etc.)?\",\n        \"answer\": \"Yes\",\n        \"type\": \"yes_no\",\n        \"options\": null\n      },\n      \"q7\": {\n        \"question\": \"Do you have a preferred content management system or technology stack?\",\n        \"answer\": \"no\",\n        \"type\": \"text\",\n        \"options\": null\n      }\n    }\n  },\n  \"theme\": {\n    \"colors\": [\n      \"#B6F7C1\",\n      \"#81EAD8\",\n      \"#4DD2FF\",\n      \"#1A87FF\"\n    ]\n  },\n  \"features\": [\n    {\n      \"key\": 1,\n      \"label\": \"Home\",\n      \"description\": \"Egestas tellus nunc proin amet.\",\n      \"selected\": true,\n      \"category\": \"Core Pages\"\n    },\n    {\n      \"key\": 2,\n      \"label\": \"About Us\",\n      \"description\": \"Egestas tellus nunc proin amet.\",\n      \"selected\": true,\n      \"category\": \"Core Pages\"\n    },\n    {\n      \"key\": 3,\n      \"label\": \"Services\",\n      \"description\": \"Egestas tellus nunc proin amet.\",\n      \"selected\": true,\n      \"category\": \"Core Pages\"\n    },\n    {\n      \"key\": 4,\n      \"label\": \"Pricing\",\n      \"description\": \"Egestas tellus nunc proin amet.\",\n      \"selected\": true,\n      \"category\": \"Core Pages\"\n    },\n    {\n      \"key\": 5,\n      \"label\": \"Privacy Policy\",\n      \"description\": \"Egestas tellus nunc proin amet.\",\n      \"selected\": true,\n      \"category\": \"Core Pages\"\n    }\n  ],\n  \"user_inputs\": {\n    \"1\": \"Streaming\",\n    \"2\": \"gamers\",\n    \"3\": \"Yes\",\n    \"4\": \"Live chat\",\n    \"5\": \"blue\",\n    \"6\": \"Yes\",\n    \"7\": \"no\"\n  },\n  \"interactions\": []\n}",
+  "files": [
+    {
+      "name": "index.html",
+      "type": "html",
+      "size": 2853
+    },
+    {
+      "name": "about.html",
+      "type": "html",
+      "size": 2938
+    },
+    {
+      "name": "services.html",
+      "type": "html",
+      "size": 3007
+    },
+    {
+      "name": "pricing.html",
+      "type": "html",
+      "size": 3144
+    },
+    {
+      "name": "styles.css",
+      "type": "css",
+      "size": 277
+    },
+    {
+      "name": "script.js",
+      "type": "javascript",
+      "size": 654
+    }
+  ],
+  "change_history": [
+    {
+      "timestamp": "2025-12-09T16:11:40.420762",
+      "action": "apply_change",
+      "target_element": "main.pt-20 > section.flex.flex-col.items-center.justify-center.h-screen.text-center.bg-white/10.backdrop-blur-lg.rounded-lg.mx-4:nth-of-type(1) > a.px-6.py-3.bg-[#1A87FF].text-white.rounded-full.hover:bg-[#4DD2FF].transition",
+      "change_type": "css",
+      "files_modified": [
+        "index.html"
+      ],
+      "justification": "Red background as requested"
+    }
+  ],
+  "folder_path": "static\\projects\\1_2_aditya",
+  "folder_name": "1_2_aditya"
+}

@@ -1,0 +1,1 @@
+import React from 'react'; \nimport ReactDOM from 'react-dom'; \n\nfunction App() { \n  return (\n < div >\n < h1 > Welcome to INAI VERSE</h1 >\n    </div >\n  ); \n } \n\nReactDOM.render(<App />, document.getElementById('root'));jai shree ganesh

@@ -1,0 +1,163 @@
+{
+  "metadata_id": "metadata-20251209092403059218",
+  "generated_at": "2025-12-09T09:24:03.060438Z",
+  "prompt": "cafe website",
+  "analysis": "",
+  "website_info": {
+    "business_type": "",
+    "style": "",
+    "color_preference": "#1B4F72, #2874A6, #7FB3D5, #F5CBA7",
+    "tone": "",
+    "pages_required": [
+      "Home",
+      "About Us",
+      "Services",
+      "Pricing",
+      "Privacy Policy",
+      "Terms & Condition",
+      "Portfolio",
+      "Testimonials"
+    ],
+    "features_required": [
+      "Home",
+      "About Us",
+      "Services",
+      "Pricing",
+      "Privacy Policy",
+      "Terms & Condition",
+      "Portfolio",
+      "Testimonials"
+    ],
+    "questions_answers": {
+      "q1": {
+        "question": "What is the name of your cafe?",
+        "answer": "hk cafe",
+        "type": "text",
+        "options": null
+      },
+      "q2": {
+        "question": "Do you need an online menu displayed on the site?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q3": {
+        "question": "Will you offer online ordering or reservations?",
+        "answer": "Online ordering",
+        "type": "select",
+        "options": [
+          "Online ordering",
+          "Reservations",
+          "Both",
+          "None"
+        ]
+      },
+      "q4": {
+        "question": "What style or theme do you envision for the website design?",
+        "answer": "Modern",
+        "type": "select",
+        "options": [
+          "Modern",
+          "Rustic",
+          "Minimalist",
+          "Vintage",
+          "Other"
+        ]
+      },
+      "q5": {
+        "question": "Do you have specific brand colors or fonts you want to use?",
+        "answer": "red and blue",
+        "type": "text",
+        "options": null
+      },
+      "q6": {
+        "question": "Do you need integration with social media platforms?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      },
+      "q7": {
+        "question": "Do you already have a domain name and hosting provider?",
+        "answer": "Yes",
+        "type": "yes_no",
+        "options": null
+      }
+    }
+  },
+  "theme": {
+    "colors": [
+      "#1B4F72",
+      "#2874A6",
+      "#7FB3D5",
+      "#F5CBA7"
+    ]
+  },
+  "features": [
+    {
+      "key": "home",
+      "label": "Home",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "about-us",
+      "label": "About Us",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "services",
+      "label": "Services",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "pricing",
+      "label": "Pricing",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "privacy-policy",
+      "label": "Privacy Policy",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "terms-condition",
+      "label": "Terms & Condition",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "portfolio",
+      "label": "Portfolio",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    },
+    {
+      "key": "testimonials",
+      "label": "Testimonials",
+      "description": "Egestas tellus nunc proin amet.",
+      "selected": true,
+      "category": "Core Pages"
+    }
+  ],
+  "user_inputs": {
+    "1": "hk cafe",
+    "2": "Yes",
+    "3": "Online ordering",
+    "4": "Modern",
+    "5": "red and blue",
+    "6": "Yes",
+    "7": "Yes"
+  },
+  "interactions": []
+}

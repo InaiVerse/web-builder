@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blueprint Generator - AI-Powered Document Creation</title>
+    <meta name="description" content="Create comprehensive blueprints with AI-powered generation from prompts or documents">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="css/main.css" as="style">
+    <link rel="preload" href="js/utils.js" as="script">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">📋</span>
+                    <h1 class="logo-text">Blueprint Generator</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Input Section -->
+            <section class="input-section" id="inputSection">
+                <div class="input-container">
+                    <h2>Create Your Blueprint</h2>
+                    <p class="subtitle">Transform your ideas into comprehensive blueprints with AI-powered generation</p>
+                    
+                    <!-- Tab Navigation -->
+                    <div class="tabs">
+                        <button class="tab active" data-tab="prompt">
+                            <span>✍️ Write Prompt</span>
+                        </button>
+                        <button class="tab" data-tab="upload">
+                            <span>📁 Upload Document</span>
+                        </button>
+                    </div>
+
+                    <!-- Prompt Tab -->
+                    <div class="tab-content active" id="promptTab">
+                        <div class="prompt-container">
+                            <label for="promptInput">Describe your project idea:</label>
+                            <div class="prompt-input-wrapper">
+                                <textarea 
+                                    id="promptInput" 
+                                    placeholder="E.g., A task management app with team collaboration features, real-time updates, and mobile app support..."
+                                    rows="10"
+                                ></textarea>
+                                <button class="improve-prompt-btn" id="improvePromptBtn" title="Improve prompt">
+                                    <span class="btn-icon">🔧</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upload Tab -->
+                    <div class="tab-content" id="uploadTab">
+                        <div class="upload-container">
+                            <label for="fileInput">Upload your document:</label>
+                            <div class="file-upload" id="fileUpload">
+                                <input type="file" id="fileInput" accept=".txt,.md,.markdown,.pdf,.doc,.docx" hidden>
+                                <div class="file-upload-label">
+                                    <div class="upload-icon">📁</div>
+                                    <h3>Drop your file here or click to browse</h3>
+                                    <p>Supported formats: Text, Markdown, PDF, Word documents</p>
+                                    <p class="file-size">Maximum file size: 50MB</p>
+                                </div>
+                            </div>
+                            
+                            <div class="upload-preview" id="uploadPreview" style="display: none;">
+                                <h4>📄 Uploaded Document:</h4>
+                                <div class="file-info">
+                                    <span class="file-name" id="fileName"></span>
+                                    <span class="file-size" id="fileSize"></span>
+                                    <button class="btn btn-secondary btn-sm" id="removeFile">❌ Remove</button>
+                                </div>
+                                <div class="extracted-text" id="extractedText"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <div class="generate-container">
+                        <button class="btn btn-primary btn-large" id="generateBtn">
+                            <span class="btn-icon">✨</span>
+                            Generate Blueprint
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Section -->
+            <section class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-container">
+                    <div class="loading-spinner"></div>
+                    <h3>🤖 AI is generating your blueprint...</h3>
+                    <p>This may take a moment while we analyze your request and create comprehensive content.</p>
+                    <div id="loadingProgress" style="margin-top: 2rem;">
+                        <div style="background: #e2e8f0; border-radius: 10px; height: 8px; overflow: hidden;">
+                            <div id="progressBar" style="background: linear-gradient(90deg, #667eea, #764ba2); height: 100%; width: 0%; transition: width 0.3s ease;"></div>
+                        </div>
+                        <p id="progressText" style="margin-top: 1rem; color: #718096;">Processing...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Editor Section -->
+            <section class="editor-section" id="editorSection" style="display: none;">
+                <div class="editor-container">
+                    <div class="editor-header">
+                        <h2>✏️ Edit Your Blueprint</h2>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" id="backBtn">← Back</button>
+                            <button class="btn btn-primary" id="saveBtn">💾 Save Blueprint</button>
+                        </div>
+                    </div>
+                    
+                    <div class="editor-main">
+                        <div class="editor-content">
+                            <div class="editor-input">
+                                <label for="titleInput">📝 Blueprint Title:</label>
+                                <input type="text" id="titleInput" placeholder="Enter blueprint title..." class="title-input">
+                                
+                                <label for="contentInput">📄 Content:</label>
+                                <textarea id="contentInput" placeholder="Your blueprint content will appear here..." rows="25"></textarea>
+                            </div>
+                            
+                            <div class="editor-preview">
+                                <h3>👁️ Live Preview</h3>
+                                <div id="previewContent" class="preview-content">
+                                    <p class="preview-placeholder">Your formatted blueprint will appear here...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Success Section -->
+            <section class="success-section" id="successSection" style="display: none;">
+                <div class="success-container">
+                    <!-- Left Side: Blueprint Preview -->
+                    <div class="success-left">
+                        <div class="blueprint-preview" id="blueprintPreview">
+                            <h3>📄 Generated Blueprint Preview</h3>
+                            <div class="preview-content" id="generatedPreview">
+                                <div class="preview-loading">
+                                    <div class="loading-spinner"></div>
+                                    <p>Loading preview...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Side: Success Message and Actions -->
+                    <div class="success-right">
+                        <div class="success-icon">🎉</div>
+                        <h2>Blueprint Generated Successfully!</h2>
+                        <p>Your blueprint has been created and is ready for you to review and edit.</p>
+                        
+                        <!-- Action Buttons -->
+                        <div class="success-actions">
+                            <button class="btn btn-primary" id="editBtn">✏️ Edit Blueprint</button>
+                            <button class="btn btn-secondary" id="newBlueprintBtn">🔄 Create Another</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 Blueprint Generator. Powered by AI. Built with ❤️</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/socket.io.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
